@@ -1,0 +1,318 @@
+{
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -93.34778870386361,
+     44.94834356142424
+    ]
+   },
+   "properties": {
+    "type": "cameras",
+    "id": 525972,
+    "name": "T.H.100 SB @ Minnetonka Blvd EB",
+    "tooltip": "T.H.100 SB @ Minnetonka Blvd EB",
+    "public": true,
+    "route": "MN 100",
+    "lastUpdated": 1797458851870,
+    "location": {
+     "fips": 27,
+     "routeId": "MN 100",
+     "linearReference": 6.229744891363732,
+     "localRoad": false,
+     "cityReference": "in Saint Louis Park"
+    },
+    "icon": "icon-camera-fill-solid",
+    "iconColor": "#707070",
+    "cameraOwner": "Iris",
+    "views": [
+     {
+      "name": "T.H.100 SB @ Minnetonka Blvd EB",
+      "type": "WMP",
+      "url": "https://video.dot.state.mn.us/public/C2151.stream/playlist.m3u8",
+      "videoPreviewUrl": "https://public.carsprogram.org/cameras/MN/C2151",
+      "broken": false
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -93.34782554691542,
+     44.943535995721504
+    ]
+   },
+   "properties": {
+    "type": "cameras",
+    "id": 524598,
+    "name": "T.H.100 NB @ T.H.7 EB",
+    "tooltip": "T.H.100 NB @ T.H.7 EB",
+    "public": true,
+    "route": "MN 100",
+    "lastUpdated": 1797458928478,
+    "location": {
+     "fips": 27,
+     "routeId": "MN 100",
+     "linearReference": 5.911995288678611,
+     "localRoad": false,
+     "cityReference": "in Saint Louis Park"
+    },
+    "icon": "icon-camera-fill-solid",
+    "iconColor": "#707070",
+    "cameraOwner": "Iris",
+    "views": [
+     {
+      "name": "T.H.100 NB @ T.H.7 EB",
+      "type": "WMP",
+      "url": "https://video.dot.state.mn.us/public/C215.stream/playlist.m3u8",
+      "imageTimestamp": 1797458665000,
+      "videoPreviewUrl": "https://public.carsprogram.org/cameras/MN/C215",
+      "broken": false
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -93.34687667560806,
+     44.9568437625189
+    ]
+   },
+   "properties": {
+    "type": "cameras",
+    "id": 524769,
+    "name": "T.H.100 NB @ 25.5 St W (Barry St)",
+    "tooltip": "T.H.100 NB @ 25.5 St W (Barry St)",
+    "public": true,
+    "route": "MN 100",
+    "lastUpdated": 1797458844283,
+    "location": {
+     "fips": 27,
+     "routeId": "MN 100",
+     "linearReference": 6.791167830682216,
+     "localRoad": false,
+     "cityReference": "in Saint Louis Park"
+    },
+    "icon": "icon-camera-fill-solid",
+    "iconColor": "#707070",
+    "cameraOwner": "Iris",
+    "views": [
+     {
+      "name": "T.H.100 NB @ 25.5 St W (Barry St)",
+      "type": "WMP",
+      "url": "https://video.dot.state.mn.us/public/C216.stream/playlist.m3u8",
+      "videoPreviewUrl": "https://public.carsprogram.org/cameras/MN/C216",
+      "broken": false
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -93.35664983454997,
+     44.939037376845825
+    ]
+   },
+   "properties": {
+    "type": "cameras",
+    "id": 526012,
+    "name": "T.H.7 EB @ Wooddale Ave",
+    "tooltip": "T.H.7 EB @ Wooddale Ave",
+    "public": true,
+    "route": "MN 7",
+    "lastUpdated": 1797458852117,
+    "location": {
+     "fips": 27,
+     "routeId": "MN 7",
+     "linearReference": 193.7184179844909,
+     "localRoad": false,
+     "cityReference": "in Saint Louis Park"
+    },
+    "icon": "icon-camera-fill-solid",
+    "iconColor": "#707070",
+    "cameraOwner": "Iris",
+    "views": [
+     {
+      "name": "T.H.7 EB @ Wooddale Ave",
+      "type": "WMP",
+      "url": "https://video.dot.state.mn.us/public/C1282.stream/playlist.m3u8",
+      "videoPreviewUrl": "https://public.carsprogram.org/cameras/MN/C1282",
+      "broken": false
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -93.34923483674518,
+     44.937803914058854
+    ]
+   },
+   "properties": {
+    "type": "cameras",
+    "id": 524992,
+    "name": "T.H.100 NB @ 36th St EB",
+    "tooltip": "T.H.100 NB @ 36th St EB",
+    "public": true,
+    "route": "MN 100",
+    "lastUpdated": 1797458845661,
+    "location": {
+     "fips": 27,
+     "routeId": "MN 100",
+     "linearReference": 5.5351845526909464,
+     "localRoad": false,
+     "cityReference": "in Saint Louis Park"
+    },
+    "icon": "icon-camera-fill-solid",
+    "iconColor": "#707070",
+    "cameraOwner": "Iris",
+    "views": [
+     {
+      "name": "T.H.100 NB @ 36th St EB",
+      "type": "WMP",
+      "url": "https://video.dot.state.mn.us/public/C2141.stream/playlist.m3u8",
+      "videoPreviewUrl": "https://public.carsprogram.org/cameras/MN/C2141",
+      "broken": false
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -93.36828782616901,
+     44.93793113875327
+    ]
+   },
+   "properties": {
+    "type": "cameras",
+    "id": 526179,
+    "name": "T.H.7 EB @ Louisiana Ave",
+    "tooltip": "T.H.7 EB @ Louisiana Ave",
+    "public": true,
+    "route": "MN 7",
+    "lastUpdated": 1797458853143,
+    "location": {
+     "fips": 27,
+     "routeId": "MN 7",
+     "linearReference": 193.13405669724648,
+     "localRoad": false,
+     "cityReference": "in Saint Louis Park"
+    },
+    "icon": "icon-camera-fill-solid",
+    "iconColor": "#707070",
+    "cameraOwner": "Iris",
+    "views": [
+     {
+      "name": "T.H.7 EB @ Louisiana Ave",
+      "type": "STILL_IMAGE",
+      "url": "https://public.carsprogram.org/cameras/MN/C1281",
+      "broken": false
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -92.583819108287,
+     44.56759607695951
+    ]
+   },
+   "properties": {
+    "type": "cameras",
+    "id": 524578,
+    "name": "T.H.61 EB @ Tyler Rd",
+    "tooltip": "T.H.61 EB @ Tyler Rd",
+    "public": true,
+    "route": "US 61",
+    "lastUpdated": 1797458843066,
+    "location": {
+     "fips": 27,
+     "routeId": "US 61",
+     "linearReference": 93.68734985269262,
+     "localRoad": false,
+     "cityReference": "in Red Wing"
+    },
+    "icon": "icon-camera-fill-solid",
+    "iconColor": "#707070",
+    "cameraOwner": "Iris",
+    "views": [
+     {
+      "name": "T.H.61 EB @ Tyler Rd",
+      "type": "STILL_IMAGE",
+      "url": "https://public.carsprogram.org/cameras/MN/C30803",
+      "broken": false
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.20144441493564,
+     48.970720060534056
+    ]
+   },
+   "properties": {
+    "type": "cameras",
+    "id": 526006,
+    "name": "T.H.171 (St. Vincent - MP 2)",
+    "tooltip": "T.H.171 (St. Vincent - MP 2)",
+    "public": true,
+    "route": "MN 171",
+    "lastUpdated": 1797458852078,
+    "location": {
+     "fips": 27,
+     "routeId": "MN 171",
+     "linearReference": 1.762218468153267,
+     "localRoad": false,
+     "cityReference": "1 mile north of Saint Vincent"
+    },
+    "icon": "icon-camera-fill-solid",
+    "iconColor": "#707070",
+    "cameraOwner": "Iris",
+    "views": [
+     {
+      "name": "T.H.171 (St. Vincent - MP 2) View 1",
+      "type": "STILL_IMAGE",
+      "url": "https://public.carsprogram.org/cameras/MN/C30390-v1",
+      "broken": false
+     },
+     {
+      "name": "T.H.171 (St. Vincent - MP 2) View 2",
+      "type": "STILL_IMAGE",
+      "url": "https://public.carsprogram.org/cameras/MN/C30390-v2",
+      "broken": false
+     },
+     {
+      "name": "T.H.171 (St. Vincent - MP 2) View 3",
+      "type": "STILL_IMAGE",
+      "url": "https://public.carsprogram.org/cameras/MN/C30390-v3",
+      "broken": false
+     }
+    ]
+   }
+  }
+ ]
+}

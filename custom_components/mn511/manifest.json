@@ -1,0 +1,1 @@
+{"codeowners":["@Mack437"],"config_flow":true,"documentation":"https://github.com/Mack437/ha-mn511","domain":"mn511","integration_type":"service","iot_class":"cloud_polling","issue_tracker":"https://github.com/Mack437/ha-mn511/issues","name":"MN 511","version":"0.1.0"}

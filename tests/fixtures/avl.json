@@ -1,0 +1,386 @@
+{
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "collection": "avl",
+    "id": "b4F7-i",
+    "icon": "plow",
+    "iconColor": "#005097",
+    "updated": 1797458384000,
+    "route": "MN 100",
+    "title": "MN 100: Plow",
+    "description": "Active Plow heading South on MN 100.",
+    "tooltip": "Plow Heading South .",
+    "type": "Plow",
+    "timestamp": 1797458384000,
+    "linearReference": 7.613898423043803,
+    "latitude": 44.9683075,
+    "longitude": -93.3419724,
+    "routeDesignator": "MN 100",
+    "vehicleName": "b4F7-i",
+    "imageRef": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b4F7%3A1797458384",
+    "timezoneId": "America/Chicago",
+    "totalTruckCount": 329,
+    "headingString": "South",
+    "views": [
+     {
+      "url": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b4F7%3A1797458384",
+      "videoPreviewUrl": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b4F7%3A1797458384",
+      "timestamp": 1797458384000
+     },
+     {
+      "url": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b4F7%3A1797458043",
+      "videoPreviewUrl": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b4F7%3A1797458043",
+      "timestamp": 1797458043000
+     },
+     {
+      "url": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b4F7%3A1797457589",
+      "videoPreviewUrl": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b4F7%3A1797457589",
+      "timestamp": 1797457589000
+     },
+     {
+      "url": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b4F7%3A1797457222",
+      "videoPreviewUrl": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b4F7%3A1797457222",
+      "timestamp": 1797457222000
+     }
+    ],
+    "statusCount": 4,
+    "statuses": [
+     {
+      "coordinates": [
+       -93.3135757,
+       45.0561905
+      ],
+      "timestamp": 1797457222000,
+      "vehicleName": "b4F7-i",
+      "timezoneId": "America/Chicago",
+      "totalTruckCount": 329,
+      "headingString": "Southwest",
+      "routeDesignator": "MN 100",
+      "linearReference": 14.57871551106408,
+      "imageRef": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b4F7%3A1797457222"
+     },
+     {
+      "coordinates": [
+       -93.3464355,
+       45.0330658
+      ],
+      "timestamp": 1797457589000,
+      "vehicleName": "b4F7-i",
+      "timezoneId": "America/Chicago",
+      "totalTruckCount": 329,
+      "headingString": "Southwest",
+      "routeDesignator": "MN 100",
+      "linearReference": 12.337689272227623,
+      "imageRef": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b4F7%3A1797457589"
+     },
+     {
+      "coordinates": [
+       -93.3496933,
+       44.9900589
+      ],
+      "timestamp": 1797458043000,
+      "vehicleName": "b4F7-i",
+      "timezoneId": "America/Chicago",
+      "totalTruckCount": 329,
+      "headingString": "South",
+      "routeDesignator": "MN 100",
+      "linearReference": 9.16046539811678,
+      "imageRef": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b4F7%3A1797458043"
+     }
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -93.3419724,
+     44.9683075
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "collection": "avl",
+    "id": "b197D-i",
+    "icon": "plow",
+    "iconColor": "#005097",
+    "updated": 1797458277000,
+    "route": "MN 100",
+    "title": "MN 100: Plow",
+    "description": "Active Plow heading South on MN 100.",
+    "tooltip": "Plow Heading South .",
+    "type": "Plow",
+    "timestamp": 1797458277000,
+    "linearReference": 7.994197478129126,
+    "latitude": 44.9735184,
+    "longitude": -93.3411942,
+    "routeDesignator": "MN 100",
+    "vehicleName": "b197D-i",
+    "imageRef": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b197D%3A1797458277",
+    "timezoneId": "America/Chicago",
+    "totalTruckCount": 329,
+    "headingString": "South",
+    "views": [
+     {
+      "url": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b197D%3A1797458277",
+      "videoPreviewUrl": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b197D%3A1797458277",
+      "timestamp": 1797458277000
+     },
+     {
+      "url": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b197D%3A1797457923",
+      "videoPreviewUrl": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b197D%3A1797457923",
+      "timestamp": 1797457923000
+     },
+     {
+      "url": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b197D%3A1797457581",
+      "videoPreviewUrl": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b197D%3A1797457581",
+      "timestamp": 1797457581000
+     },
+     {
+      "url": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b197D%3A1797457219",
+      "videoPreviewUrl": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b197D%3A1797457219",
+      "timestamp": 1797457219000
+     }
+    ],
+    "statusCount": 4,
+    "statuses": [
+     {
+      "coordinates": [
+       -93.3141479,
+       45.0557785
+      ],
+      "timestamp": 1797457219000,
+      "vehicleName": "b197D-i",
+      "timezoneId": "America/Chicago",
+      "totalTruckCount": 329,
+      "headingString": "Southwest",
+      "routeDesignator": "MN 100",
+      "linearReference": 14.539202215158019,
+      "imageRef": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b197D%3A1797457219"
+     },
+     {
+      "coordinates": [
+       -93.3463669,
+       45.0330124
+      ],
+      "timestamp": 1797457581000,
+      "vehicleName": "b197D-i",
+      "timezoneId": "America/Chicago",
+      "totalTruckCount": 329,
+      "headingString": "Southwest",
+      "routeDesignator": "MN 100",
+      "linearReference": 12.335714640059312,
+      "imageRef": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b197D%3A1797457581"
+     },
+     {
+      "coordinates": [
+       -93.3494186,
+       45.0010834
+      ],
+      "timestamp": 1797457923000,
+      "vehicleName": "b197D-i",
+      "timezoneId": "America/Chicago",
+      "totalTruckCount": 329,
+      "headingString": "South",
+      "routeDesignator": "MN 100",
+      "linearReference": 9.919851440923575,
+      "imageRef": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b197D%3A1797457923"
+     }
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -93.3411942,
+     44.9735184
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "collection": "avl",
+    "id": "b58D-i",
+    "icon": "plow",
+    "iconColor": "#005097",
+    "updated": 1797457135000,
+    "route": "I-394",
+    "title": "I-394: Plow",
+    "description": "Active Plow heading Southeast on I-394.",
+    "tooltip": "Plow Heading Southeast .",
+    "type": "Plow",
+    "timestamp": 1797457135000,
+    "linearReference": 3.864661929149563,
+    "latitude": 44.9720688,
+    "longitude": -93.3825607,
+    "routeDesignator": "I-394",
+    "vehicleName": "b58D-i",
+    "imageRef": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b58D%3A1797457135",
+    "timezoneId": "America/Chicago",
+    "totalTruckCount": 329,
+    "headingString": "Southeast",
+    "views": [
+     {
+      "url": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b58D%3A1797457135",
+      "videoPreviewUrl": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b58D%3A1797457135",
+      "timestamp": 1797457135000
+     }
+    ],
+    "statusCount": 1,
+    "statuses": []
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -93.3825607,
+     44.9720688
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "collection": "avl",
+    "id": "b1E42-i",
+    "icon": "plow",
+    "iconColor": "#005097",
+    "updated": 1797457666000,
+    "route": "I-394HOV",
+    "title": "I-394HOV: Plow",
+    "description": "Active Plow heading Southwest on I-394HOV.",
+    "tooltip": "Plow Heading Southwest .",
+    "type": "Plow",
+    "timestamp": 1797457666000,
+    "linearReference": 2.3690609524987245,
+    "latitude": 44.9707184,
+    "longitude": -93.2984772,
+    "routeDesignator": "I-394HOV",
+    "vehicleName": "b1E42-i",
+    "imageRef": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b1E42%3A1797457666",
+    "timezoneId": "America/Chicago",
+    "totalTruckCount": 329,
+    "headingString": "Southwest",
+    "views": [
+     {
+      "url": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b1E42%3A1797457666",
+      "videoPreviewUrl": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b1E42%3A1797457666",
+      "timestamp": 1797457666000
+     }
+    ],
+    "statusCount": 1,
+    "statuses": []
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -93.2984772,
+     44.9707184
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "collection": "avl",
+    "id": "b1B8B-i",
+    "icon": "plow",
+    "iconColor": "#005097",
+    "updated": 1797457659000,
+    "route": "I-394",
+    "title": "I-394: Plow",
+    "description": "Active Plow heading Southwest on I-394.",
+    "tooltip": "Plow Heading Southwest .",
+    "type": "Plow",
+    "timestamp": 1797457659000,
+    "linearReference": 8.11178722139904,
+    "latitude": 44.9712257,
+    "longitude": -93.2975235,
+    "routeDesignator": "I-394",
+    "vehicleName": "b1B8B-i",
+    "imageRef": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b1B8B%3A1797457659",
+    "timezoneId": "America/Chicago",
+    "totalTruckCount": 329,
+    "headingString": "Southwest",
+    "views": [
+     {
+      "url": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b1B8B%3A1797457659",
+      "videoPreviewUrl": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/b1B8B%3A1797457659",
+      "timestamp": 1797457659000
+     }
+    ],
+    "statusCount": 1,
+    "statuses": []
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -93.2975235,
+     44.9712257
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "collection": "avl",
+    "id": "bC6B-i",
+    "icon": "plow",
+    "iconColor": "#005097",
+    "updated": 1797458466000,
+    "route": "MN 11",
+    "title": "MN 11: Plow",
+    "description": "Active Plow heading East on MN 11.",
+    "tooltip": "Plow Heading East .",
+    "type": "Plow",
+    "timestamp": 1797458466000,
+    "linearReference": 203.2891401886871,
+    "latitude": 48.6065903,
+    "longitude": -93.293457,
+    "routeDesignator": "MN 11",
+    "vehicleName": "bC6B-i",
+    "imageRef": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/bC6B%3A1797458466",
+    "timezoneId": "America/Chicago",
+    "totalTruckCount": 329,
+    "headingString": "East",
+    "views": [
+     {
+      "url": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/bC6B%3A1797458466",
+      "videoPreviewUrl": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/bC6B%3A1797458466",
+      "timestamp": 1797458466000
+     },
+     {
+      "url": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/bC6B%3A1797457924",
+      "videoPreviewUrl": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/bC6B%3A1797457924",
+      "timestamp": 1797457924000
+     }
+    ],
+    "statusCount": 2,
+    "statuses": [
+     {
+      "coordinates": [
+       -93.3697128,
+       48.6026001
+      ],
+      "timestamp": 1797457924000,
+      "vehicleName": "bC6B-i",
+      "timezoneId": "America/Chicago",
+      "totalTruckCount": 329,
+      "headingString": "Northeast",
+      "routeDesignator": "MN 11",
+      "linearReference": 199.62336018662748,
+      "imageRef": "https://crc-public-s3.s3.us-west-2.amazonaws.com/avl/prod/MN/bC6B%3A1797457924"
+     }
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -93.293457,
+     48.6065903
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MN 511",
+        "description": "Nearby MnDOT traffic cameras (live) and snowplow trackers around a location. Defaults to your Home Assistant home location.",
+        "data": {
+          "location": "Location",
+          "radius_km": "Radius",
+          "max_cameras": "Max cameras (nearest)",
+          "max_plows": "Max plows (nearest)",
+          "camera_view": "Camera view",
+          "weather_entity": "Weather entity (snow detection)",
+          "snow_poll_seconds": "Plow poll interval in snow mode",
+          "poll_seconds": "Plow poll interval otherwise"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "MN 511 is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "MN 511",
+        "description": "Nearby MnDOT traffic cameras (live) and snowplow trackers around a location. Defaults to your Home Assistant home location.",
+        "data": {
+          "location": "Location",
+          "radius_km": "Radius",
+          "max_cameras": "Max cameras (nearest)",
+          "max_plows": "Max plows (nearest)",
+          "camera_view": "Camera view",
+          "weather_entity": "Weather entity (snow detection)",
+          "snow_poll_seconds": "Plow poll interval in snow mode",
+          "poll_seconds": "Plow poll interval otherwise"
+        }
+      }
+    }
+  },
+  "selector": {
+    "camera_view": {
+      "options": {
+        "live": "Live (HLS stream)",
+        "auto": "Auto (stills only)"
+      }
+    }
+  }
+}
