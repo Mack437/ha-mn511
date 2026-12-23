@@ -42,6 +42,7 @@ from .const import (
     DEFAULT_SNOW_POLL_SECONDS,
     DEFAULT_WEATHER_ENTITY,
     DOMAIN,
+    PLOW_RETENTION_SECONDS,
 )
 
 _LOGGER = logging.getLogger(__name__)
