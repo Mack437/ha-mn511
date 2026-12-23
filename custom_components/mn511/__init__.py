@@ -12,6 +12,7 @@ from homeassistant.core import HomeAssistant
 
 from .const import DOMAIN
 from .coordinator import Mn511Coordinator
+from .entity import prune_orphan_registry_entries, schedule_stale_registry_cleanup
 
 PLATFORMS = [
     Platform.CAMERA,
@@ -24,10 +25,14 @@ PLATFORMS = [
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    # Drop registry entries orphaned by a deleted earlier config entry
+    # before platforms add entities, so base entity_ids are free again.
+    prune_orphan_registry_entries(hass, entry)
     coordinator = Mn511Coordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    schedule_stale_registry_cleanup(coordinator)
     entry.async_on_unload(entry.add_update_listener(_async_reload))
     return True
 

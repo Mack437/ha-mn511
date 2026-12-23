@@ -14,7 +14,7 @@ Data sources are the public endpoints the 511mn.org site itself calls
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 API_BASE = "https://api-511x-mn.carsprogram.org"
 CAMERAS_URL = f"{API_BASE}/cameras/map-features"
@@ -64,6 +64,9 @@ class MnPlow:
     image_url: str | None = None  # plow-cam still, refreshed by source
     updated_ms: int | None = None
     distance_km: float | None = None
+    # True when this is last-known data retained through a brief feed /
+    # radius gap (see retain_stale_plows); the pin may be minutes old.
+    stale: bool = False
     extra: dict = field(default_factory=dict)
 
 
@@ -195,3 +198,89 @@ def is_snowing(condition: str | None, forecast: list | None = None) -> bool:
         if cond and str(cond).strip().lower() in SNOW_CONDITIONS:
             return True
     return False
+
+
+# --- Plow selection hysteresis + retention (anti-flap) ---------------------
+#
+# The nearest-N set churns at its boundary: a plow that drops out for one
+# batch flips its entities unavailable, then back. Two defences:
+# 1. select_plows gives previously selected plows an effective-distance
+#    bonus and a slightly larger retention radius, so a marginally nearer
+#    newcomer does not evict an incumbent.
+# 2. retain_stale_plows keeps last-known data for a disappeared plow for a
+#    grace period, marked stale, so brief feed gaps don't flip state.
+
+PLOW_RETAIN_RADIUS_FACTOR = 1.25
+PLOW_HYSTERESIS_FACTOR = 0.75
+
+
+def select_plows(
+    plows,
+    latitude: float,
+    longitude: float,
+    radius_km: float,
+    limit: int,
+    previous_ids=(),
+    retain_radius_factor: float = PLOW_RETAIN_RADIUS_FACTOR,
+    hysteresis_factor: float = PLOW_HYSTERESIS_FACTOR,
+):
+    """Pick up to ``limit`` plows near a point, favouring incumbents.
+
+    Annotates ``distance_km`` on every plow (so callers can inspect the
+    full feed afterwards). A plow is a candidate if it is within
+    ``radius_km``, or it was previously selected and is within
+    ``radius_km * retain_radius_factor``. Candidates are ranked by
+    effective distance: incumbents count as ``hysteresis_factor`` times
+    their real distance. The returned list is sorted by real distance.
+    """
+    previous = set(previous_ids or ())
+    candidates = []
+    for plow in plows:
+        plow.distance_km = haversine_km(
+            latitude, longitude, plow.latitude, plow.longitude
+        )
+        incumbent = plow.plow_id in previous
+        if plow.distance_km <= radius_km or (
+            incumbent and plow.distance_km <= radius_km * retain_radius_factor
+        ):
+            effective = plow.distance_km * (
+                hysteresis_factor if incumbent else 1.0
+            )
+            candidates.append((effective, plow.distance_km, plow))
+    candidates.sort(key=lambda item: (item[0], item[1]))
+    selected = [plow for _, _, plow in candidates[:limit]] if limit else [
+        plow for _, _, plow in candidates
+    ]
+    selected.sort(key=lambda plow: plow.distance_km)
+    return selected
+
+
+def retain_stale_plows(
+    selected,
+    last_known: dict,
+    last_seen: dict,
+    now: float,
+    grace_seconds: float,
+    exclude_ids=(),
+):
+    """Last-known copies of disappeared plows still within the grace period.
+
+    ``last_known`` maps plow_id -> MnPlow as last freshly selected;
+    ``last_seen`` maps plow_id -> monotonic timestamp of that selection.
+    Plows in ``selected`` or ``exclude_ids`` are not retained (exclude_ids
+    is for plows still present in the feed near enough that hysteresis
+    alone should decide — retaining them would defeat the max count).
+    Returned copies are marked ``stale=True``; originals are not mutated.
+    """
+    selected_ids = {plow.plow_id for plow in selected}
+    excluded = set(exclude_ids or ())
+    retained = []
+    for plow_id, plow in last_known.items():
+        if plow_id in selected_ids or plow_id in excluded:
+            continue
+        seen_at = last_seen.get(plow_id)
+        if seen_at is None or now - seen_at > grace_seconds:
+            continue
+        retained.append(replace(plow, stale=True))
+    retained.sort(key=lambda plow: plow.distance_km or 0.0)
+    return retained

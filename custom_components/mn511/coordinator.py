@@ -14,6 +14,7 @@ from .api import (
     CAMERAS_URL,
     PLOWS_URL,
     PLOW_HASH_URL,
+    PLOW_RETAIN_RADIUS_FACTOR,
     USER_AGENT,
     MnCamera,
     MnPlow,
@@ -21,6 +22,8 @@ from .api import (
     nearest,
     parse_cameras,
     parse_plows,
+    retain_stale_plows,
+    select_plows,
 )
 from .const import (
     CAMERA_REFRESH_SECONDS,
@@ -67,6 +70,10 @@ class Mn511Coordinator(DataUpdateCoordinator[Mn511Data]):
         self._plow_hash: str | None = None
         self._cameras_fetched_at: float = 0.0
         self._failures = 0
+        # Anti-flap state: last fresh selection per plow id.
+        self._plow_last_known: dict[str, MnPlow] = {}
+        self._plow_last_seen: dict[str, float] = {}
+        self._selected_plow_ids: set[str] = set()
 
     @property
     def config(self) -> dict:
@@ -100,6 +107,65 @@ class Mn511Coordinator(DataUpdateCoordinator[Mn511Data]):
         self._data.weather_condition = condition
         return self.force_snow_mode or is_snowing(condition, forecast)
 
+    def _update_plows(self, all_plows, radius: float, cfg: dict) -> None:
+        """Select plows with hysteresis; retain disappeared ones briefly."""
+        now = time.monotonic()
+        selected = select_plows(
+            all_plows,
+            self.latitude,
+            self.longitude,
+            radius,
+            int(cfg.get(CONF_MAX_PLOWS, DEFAULT_MAX_PLOWS)),
+            previous_ids=self._selected_plow_ids,
+        )
+        for plow in selected:
+            plow.stale = False
+            self._plow_last_known[plow.plow_id] = plow
+            self._plow_last_seen[plow.plow_id] = now
+        # Plows still in the feed within the retention radius but not
+        # selected lost the hysteresis ranking fairly; retaining them
+        # too would defeat max_plows. Retain only true disappearances
+        # (feed gap or beyond the retention radius).
+        exclude_ids = {
+            plow.plow_id
+            for plow in all_plows
+            if plow.distance_km is not None
+            and plow.distance_km <= radius * PLOW_RETAIN_RADIUS_FACTOR
+        }
+        retained = retain_stale_plows(
+            selected,
+            self._plow_last_known,
+            self._plow_last_seen,
+            now,
+            PLOW_RETENTION_SECONDS,
+            exclude_ids=exclude_ids,
+        )
+        self._data.plows = sorted(
+            selected + retained, key=lambda plow: plow.distance_km or 0.0
+        )
+        self._selected_plow_ids = {plow.plow_id for plow in self._data.plows}
+        # Forget plows past retention so the dicts stay bounded.
+        for plow_id in list(self._plow_last_seen):
+            if (
+                plow_id not in self._selected_plow_ids
+                and now - self._plow_last_seen[plow_id] > PLOW_RETENTION_SECONDS
+            ):
+                self._plow_last_seen.pop(plow_id, None)
+                self._plow_last_known.pop(plow_id, None)
+
+    def _expire_stale_plows(self) -> None:
+        now = time.monotonic()
+        kept = [
+            plow
+            for plow in self._data.plows
+            if not plow.stale
+            or now - self._plow_last_seen.get(plow.plow_id, 0.0)
+            <= PLOW_RETENTION_SECONDS
+        ]
+        if len(kept) != len(self._data.plows):
+            self._data.plows = kept
+            self._selected_plow_ids = {plow.plow_id for plow in kept}
+
     async def _async_update_data(self) -> Mn511Data:
         cfg = self.config
         radius = float(cfg.get(CONF_RADIUS_KM, DEFAULT_RADIUS_KM))
@@ -117,14 +183,12 @@ class Mn511Coordinator(DataUpdateCoordinator[Mn511Data]):
                 payload = await self._fetch_json(PLOWS_URL)
                 all_plows = parse_plows(payload)
                 self._data.plows_statewide = len(all_plows)
-                self._data.plows = nearest(
-                    all_plows,
-                    self.latitude,
-                    self.longitude,
-                    radius,
-                    int(cfg.get(CONF_MAX_PLOWS, DEFAULT_MAX_PLOWS)),
-                )
+                self._update_plows(all_plows, radius, cfg)
                 self._plow_hash = new_hash
+            else:
+                # Feed unchanged; still expire retained stale plows so
+                # they drop after the grace period even in a quiet feed.
+                self._expire_stale_plows()
 
             # Cameras move rarely; refresh every CAMERA_REFRESH_SECONDS.
             if time.monotonic() - self._cameras_fetched_at >= CAMERA_REFRESH_SECONDS:

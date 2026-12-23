@@ -9,7 +9,9 @@ trackers that move on the map when it snows, like Here Comes The Bus.
   where it actually is.
 - Tracks active snowplows near you as GPS `device_tracker` entities
   (heading, route, distance, and the plow's own camera image), so they
-  move across map cards as they work.
+  move across map cards as they work. Each plow also gets a `camera`
+  entity carrying its plow-cam still, so clicking its map marker opens
+  the image large instead of a History/Activity sheet.
 - **Snow mode:** when your weather entity reports snow (current
   condition or near-term forecast), plow locations poll every **5
   seconds** (configurable). Otherwise every 60 seconds. A
@@ -33,11 +35,22 @@ All grouped under one **MN 511** device:
 - `camera.mn_511_<intersection>` — live HLS stream + still image.
   Attributes: latitude/longitude, `distance_km`, route, still URL.
 - `geo_location.mn_511_<intersection>` — map pin at the camera's real
-  location; state is distance from home in km.
+  location, with the camera still as its marker picture; state is
+  distance from home in km.
 - `device_tracker.mn_511_plow_<route>_<id>` — one per active plow in
   radius; attributes include heading, route, `distance_km`, and
-  `image_url` (plow-cam still). Goes unavailable when the plow leaves
-  the radius or stops reporting.
+  `image_url` (plow-cam still).
+- `camera.mn_511_plow_<route>_<id>` — the same plow as a still-image
+  camera (no stream; the source publishes stills only), pinned at the
+  plow via latitude/longitude attributes. Put these on the map so a
+  marker click opens the plow-cam image.
+
+Plow selection uses hysteresis (incumbents get a small distance bonus
+and a 1.25× retention radius) and a disappeared plow keeps its
+last-known data for 15 minutes, marked `stale: true` in attributes, so
+brief feed gaps don't flip entities unavailable. Dynamic entities
+whose id stays absent for 30 minutes are removed from Home Assistant
+and the entity registry, so unavailable entities don't accumulate.
 - `sensor.mn_511_nearest_plow` — distance to nearest plow (km).
 - `sensor.mn_511_active_plows_nearby` — plow count in radius
   (statewide count in attributes).
@@ -70,22 +83,33 @@ HACS custom repository (once published) or manual:
 
 Integrations can't edit dashboards, so paste this into a Security view
 (adjust entity ids to yours — check Settings → Devices → MN 511).
-Map card pins every camera automatically via `geo_location_sources`;
-add plow trackers to `entities:` as they appear (or use the
-auto-entities HACS card to list `device_tracker.mn_511_plow_*`):
+
+Recommended: the HACS **ha-map-card** (nathan-gs/ha-map-card), because
+the built-in map card clusters nearby markers by default — the cluster
+"spiderfy" spreads co-located cameras (e.g. the three Cedar Lake Rd
+cameras) away from their real positions — and it can't size markers.
+With clustering off, 64 px thumbnail markers, and wildcard plow
+cameras, pins sit where the cameras/plows actually are and a plow
+click opens its image:
 
 ```yaml
 title: Security
 path: security
 cards:
-  - type: map
+  - type: custom:map-card
     title: MN 511 — cameras & plows
-    geo_location_sources:
-      - mn511_camera
+    cluster_markers: false
+    focus_entity: zone.home
+    zoom: 12
     entities:
       - zone.home
-      # add device_tracker.mn_511_plow_* entities here
-    default_zoom: 12
+      - entity: camera.mn_511_plow_*
+        display: marker
+        size: 64
+    geo_location_sources:
+      - source: mn511_camera
+        display: marker
+        size: 64
   - type: entities
     title: Snowplows
     entities:
@@ -103,6 +127,22 @@ cards:
         camera_view: live   # or auto for stills
         entities: []
       # repeat per camera
+```
+
+Built-in alternative: the core `map` card with `cluster: false` stops
+the spiderfy offset, but markers stay the default size and plow
+cameras must be listed one by one (no wildcards):
+
+```yaml
+  - type: map
+    title: MN 511 — cameras & plows
+    cluster: false
+    geo_location_sources:
+      - mn511_camera
+    entities:
+      - zone.home
+      # add camera.mn_511_plow_* entities here as they appear
+    default_zoom: 12
 ```
 
 ## Data sources

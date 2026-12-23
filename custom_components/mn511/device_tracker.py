@@ -28,7 +28,6 @@ async def async_setup_entry(
             plow.plow_id: Mn511PlowTracker(coordinator, plow.plow_id)
             for plow in coordinator.data.plows
         },
-        None,
     )
 
 
@@ -93,4 +92,6 @@ class Mn511PlowTracker(Mn511Entity, TrackerEntity):
             # changes as new frames post.
             "image_url": plow.image_url,
             "reported_at_ms": plow.updated_ms,
+            # True while showing last-known data through a brief gap.
+            "stale": plow.stale,
         }

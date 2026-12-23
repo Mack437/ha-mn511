@@ -49,6 +49,7 @@ class NearestPlowSensor(Mn511Entity, SensorEntity):
             "heading": plow.heading,
             "description": plow.description,
             "image_url": plow.image_url,
+            "stale": plow.stale,
             "snow_mode": self.coordinator.data.snow_mode,
         }
 
@@ -71,6 +72,7 @@ class ActivePlowsSensor(Mn511Entity, SensorEntity):
         data = self.coordinator.data
         return {
             "plows_statewide": data.plows_statewide,
+            "stale_plows": sum(1 for plow in data.plows if plow.stale),
             "snow_mode": data.snow_mode,
             "weather_condition": data.weather_condition,
             "poll_seconds": int(self.coordinator.update_interval.total_seconds())

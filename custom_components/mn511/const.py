@@ -28,4 +28,14 @@ DEFAULT_SNOW_POLL_SECONDS = 5
 DEFAULT_POLL_SECONDS = 60
 CAMERA_REFRESH_SECONDS = 300
 
+# Anti-flap / cleanup tuning (not user options):
+# - A plow that disappears from the feed (or leaves the radius) keeps its
+#   last-known data, marked stale, for this long before its entities go
+#   unavailable.
+PLOW_RETENTION_SECONDS = 15 * 60
+# - A dynamic entity (camera / geo pin / plow tracker / plow camera) whose
+#   id has been absent this long is removed from HA and the entity
+#   registry, so Health does not accumulate unavailable entities forever.
+ENTITY_REMOVAL_GRACE_SECONDS = 30 * 60
+
 ATTRIBUTION = "Data from MnDOT Minnesota 511 (511mn.org)"

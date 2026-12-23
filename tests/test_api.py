@@ -86,3 +86,87 @@ def test_parse_garbage():
     assert api.parse_cameras(None) == []
     assert api.parse_cameras({"features": [{"properties": {}}]}) == []
     assert api.parse_plows({"healthy": True}) == []
+
+
+def make_plow(plow_id, lat_offset_deg):
+    # Plows due north of HOME; 0.01 deg latitude ~= 1.11 km.
+    return api.MnPlow(
+        plow_id=plow_id,
+        vehicle_name=plow_id,
+        latitude=HOME[0] + lat_offset_deg,
+        longitude=HOME[1],
+        route="I-394",
+        image_url="https://example.invalid/plow.jpg",
+    )
+
+
+def test_select_plows_hysteresis_keeps_incumbent():
+    incumbent = make_plow("incumbent", 0.063)   # ~7.0 km
+    newcomer = make_plow("newcomer", 0.0585)    # ~6.5 km, marginally nearer
+    selected = api.select_plows(
+        [newcomer, incumbent], *HOME, radius_km=8, limit=1,
+        previous_ids={"incumbent"},
+    )
+    assert [p.plow_id for p in selected] == ["incumbent"]
+
+
+def test_select_plows_newcomer_wins_when_much_nearer():
+    incumbent = make_plow("incumbent", 0.063)   # ~7.0 km
+    newcomer = make_plow("newcomer", 0.018)     # ~2.0 km
+    selected = api.select_plows(
+        [incumbent, newcomer], *HOME, radius_km=8, limit=1,
+        previous_ids={"incumbent"},
+    )
+    assert [p.plow_id for p in selected] == ["newcomer"]
+
+
+def test_select_plows_retention_radius_only_for_incumbents():
+    incumbent = make_plow("incumbent", 0.081)   # ~9.0 km: outside 8, inside 10
+    outsider = make_plow("outsider", 0.081)
+    selected = api.select_plows(
+        [incumbent, outsider], *HOME, radius_km=8, limit=10,
+        previous_ids={"incumbent"},
+    )
+    assert [p.plow_id for p in selected] == ["incumbent"]
+    # Beyond 1.25x radius even an incumbent is dropped.
+    far = make_plow("incumbent", 0.099)         # ~11 km
+    assert api.select_plows(
+        [far], *HOME, radius_km=8, limit=10, previous_ids={"incumbent"}
+    ) == []
+
+
+def test_select_plows_sorted_by_real_distance_and_annotates_all():
+    near = make_plow("near", 0.018)
+    far = make_plow("far", 0.18)                # ~20 km, excluded
+    selected = api.select_plows([far, near], *HOME, radius_km=8, limit=10)
+    assert [p.plow_id for p in selected] == ["near"]
+    assert far.distance_km > 8  # annotated even when not selected
+
+
+def test_retain_stale_plows_grace_and_exclusions():
+    gone = make_plow("gone", 0.018)
+    gone.distance_km = 2.0
+    present = make_plow("present", 0.027)
+    present.distance_km = 3.0
+    last_known = {"gone": gone, "present": present}
+    last_seen = {"gone": 100.0, "present": 100.0}
+
+    retained = api.retain_stale_plows(
+        [present], last_known, last_seen, now=100.0 + 14 * 60,
+        grace_seconds=15 * 60,
+    )
+    assert [p.plow_id for p in retained] == ["gone"]
+    assert retained[0].stale is True
+    assert gone.stale is False  # original not mutated
+
+    # Past the grace period: dropped.
+    assert api.retain_stale_plows(
+        [present], last_known, last_seen, now=100.0 + 16 * 60,
+        grace_seconds=15 * 60,
+    ) == []
+
+    # Still in feed near enough (excluded): hysteresis decides, no retain.
+    assert api.retain_stale_plows(
+        [present], last_known, last_seen, now=200.0,
+        grace_seconds=15 * 60, exclude_ids={"gone"},
+    ) == []

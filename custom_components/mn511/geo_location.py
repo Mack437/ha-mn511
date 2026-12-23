@@ -26,7 +26,6 @@ async def async_setup_entry(
             cam.camera_id: Mn511CameraGeo(coordinator, cam.camera_id)
             for cam in coordinator.data.cameras
         },
-        None,
     )
 
 
@@ -62,6 +61,13 @@ class Mn511CameraGeo(Mn511Entity, GeolocationEvent):
     def longitude(self) -> float | None:
         cam = self._cam
         return cam.longitude if cam else None
+
+    @property
+    def entity_picture(self) -> str | None:
+        # Without a picture the map marker falls back to name initials
+        # ("M5I"/"M5U" for MN 511 cameras); the still makes it a thumbnail.
+        cam = self._cam
+        return cam.still_url if cam else None
 
     @property
     def distance(self) -> float | None:
